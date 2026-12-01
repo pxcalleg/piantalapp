@@ -61,4 +61,18 @@ void main() {
     expect(find.textContaining('Google Play Store'), findsOneWidget);
     expect(find.text('Altri modi per aiutare'), findsOneWidget);
   });
+
+  testWidgets('"Segnalaci un errore" apre il modulo Contattaci', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(home: Sostieni(donazioni: _DonazioniFinte([]))),
+    );
+    await tester.ensureVisible(find.text('Segnalaci un errore'));
+    await tester.pump();
+    await tester.tap(find.text('Segnalaci un errore'));
+    await tester.pumpAndSettle();
+    // Il motivo "errore" è già scelto: il modulo chiede in quale scheda.
+    expect(find.text('In quale scheda?'), findsOneWidget);
+  });
 }
