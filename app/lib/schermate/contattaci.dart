@@ -70,7 +70,10 @@ Uri linkInvio(({String oggetto, String testo}) m, {bool github = false}) {
 }
 
 class Contattaci extends StatefulWidget {
-  const Contattaci({super.key});
+  const Contattaci({super.key, this.motivo = Motivo.collaborare});
+
+  /// Il motivo già scelto quando si apre il modulo.
+  final Motivo motivo;
 
   @override
   State<Contattaci> createState() => _ContattaciState();
@@ -81,7 +84,7 @@ class _ContattaciState extends State<Contattaci> {
   final _nome = TextEditingController();
   final _pianta = TextEditingController();
   final _messaggio = TextEditingController();
-  Motivo _motivo = Motivo.collaborare;
+  late Motivo _motivo = widget.motivo;
 
   @override
   void dispose() {

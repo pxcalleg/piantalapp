@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../dati/donazioni.dart';
+import 'contattaci.dart';
 
 // Pagina del repository con gli altri modi per aiutare il progetto: si
 // aggiorna senza bisogno di una nuova versione dell'app.
@@ -13,6 +16,16 @@ const _paginaSostegno =
 // Nome utente Ko-fi per le donazioni dalla versione web. Nell'app Android
 // si dona solo con Google Play.
 const utenteKofi = 'piantalapp';
+
+// Guida per scrivere o correggere una scheda.
+const _guidaContributi =
+    'https://github.com/pxcalleg/piantalapp/blob/main/CONTRIBUTING.md';
+
+/// Testo condiviso con "Consiglia l'app".
+const testoConsiglia =
+    'Ti consiglio PiantalAPP, schede di cura gratuite per piante e fiori 🌱\n'
+    'Android: https://play.google.com/store/apps/details?id=it.piantalapp\n'
+    'Sito: https://piantalapp.it';
 
 const titoloSostieni = 'Sostieni lo sviluppo di PiantalAPP';
 
@@ -302,16 +315,42 @@ class _AltriModi extends StatelessWidget {
 
   final ThemeData tema;
 
+  Future<void> _consiglia(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final esito = await SharePlus.instance.share(
+        ShareParams(text: testoConsiglia, subject: 'PiantalAPP'),
+      );
+      if (esito.status != ShareResultStatus.unavailable) return;
+    } catch (_) {
+      // Condivisione non disponibile (per esempio in alcuni browser).
+    }
+    await Clipboard.setData(const ClipboardData(text: testoConsiglia));
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Link copiato: incollalo dove vuoi per condividerlo'),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    Widget voce(IconData icona, String testo) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Icon(icona, size: 22, color: tema.colorScheme.primary),
-          const SizedBox(width: 12),
-          Expanded(child: Text(testo)),
-        ],
+    Widget voce(IconData icona, String testo, VoidCallback onTap) => InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+        child: Row(
+          children: [
+            Icon(icona, size: 22, color: tema.colorScheme.primary),
+            const SizedBox(width: 12),
+            Expanded(child: Text(testo)),
+            Icon(
+              Icons.chevron_right,
+              color: tema.colorScheme.onSurfaceVariant,
+            ),
+          ],
+        ),
       ),
     );
     return Card(
@@ -328,9 +367,28 @@ class _AltriModi extends StatelessWidget {
               style: tema.textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            voce(Icons.edit_note, 'Scrivi o correggi la scheda di una pianta'),
-            voce(Icons.flag_outlined, 'Segnalaci un errore'),
-            voce(Icons.share_outlined, 'Consiglia l\'app a chi ama le piante'),
+            voce(
+              Icons.edit_note,
+              'Scrivi o correggi la scheda di una pianta',
+              () => launchUrl(
+                Uri.parse(_guidaContributi),
+                mode: LaunchMode.externalApplication,
+              ),
+            ),
+            voce(
+              Icons.flag_outlined,
+              'Segnalaci un errore',
+              () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const Contattaci(motivo: Motivo.errore),
+                ),
+              ),
+            ),
+            voce(
+              Icons.share_outlined,
+              'Consiglia l\'app a chi ama le piante',
+              () => _consiglia(context),
+            ),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
