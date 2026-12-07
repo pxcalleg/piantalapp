@@ -1,0 +1,142 @@
+name: Anteprima modifiche
+
+# Area di prova: per ogni Pull Request costruisce la versione web dell'app con
+# le modifiche proposte e la mette su https://piantalapp.it/anteprime/pr-NUMERO/
+# così si può provare dal browser prima di unire la PR. Il link arriva come
+# commento nella PR. Quando la PR viene chiusa o unita l'anteprima sparisce.
+#
+# Le anteprime costruite stanno nel ramo «anteprime» (un solo commit, riscritto
+# ogni volta, per non appesantire il repository). A pubblicarle sul sito ci
+# pensa il workflow «App web», che parte da solo quando questo finisce.
+#
+# Per rifare a mano l'anteprima di una PR: Actions › Anteprima modifiche ›
+# Run workflow, e scrivere il numero della PR.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Numero della Pull Request"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  PR: ${{ github.event.pull_request.number || inputs.pr }}
+
+concurrency:
+  group: anteprima-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  costruisci:
+    # Solo PR aperte nate in questo repository (da un fork non si può scrivere
+    # nel ramo delle anteprime).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action != 'closed' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/head', inputs.pr) || '' }}
+      # Come fa «Valida dati piante» su main: dati e foto aggiornati, così
+      # nell'anteprima si vedono anche le schede nuove o modificate.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/valida.py --build --out app/assets/piante.json
+      - name: Scarica le foto
+        continue-on-error: true
+        run: python scripts/immagini.py
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.7"
+          channel: stable
+          cache: true
+      - name: Costruisci la versione web
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build web --release --base-href /anteprime/pr-$PR/ --no-web-resources-cdn \
+            --dart-define=PLANTNET_API_KEY=${{ secrets.PLANTNET_API_KEY }}
+          # Le anteprime non devono finire sui motori di ricerca.
+          sed -i 's|<head>|<head>\n  <meta name="robots" content="noindex">|' build/web/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anteprima-web
+          path: app/build/web
+          retention-days: 1
+
+  pubblica:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    # Una scrittura alla volta nel ramo delle anteprime.
+    concurrency:
+      group: ramo-anteprime
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: anteprima-web
+          path: nuova
+      - name: Aggiorna il ramo «anteprime»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q ramo && cd ramo
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin anteprime; then git checkout -q FETCH_HEAD; LEASE=--force-with-lease=refs/heads/anteprime:$(git rev-parse HEAD); else LEASE=--force; fi
+          rm -rf "pr-$PR" && mkdir "pr-$PR" && cp -r ../nuova/. "pr-$PR/"
+          printf 'Anteprime web delle Pull Request aperte, create dal workflow «Anteprima modifiche».\nNon modificare a mano: il ramo viene riscritto a ogni anteprima.\n' > LEGGIMI.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan nuovo && git add -A
+          git commit -q -m "Anteprima della PR #$PR"
+          git push -q $LEASE origin HEAD:refs/heads/anteprime
+      - name: Scrivi il link nella PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://piantalapp.it/anteprime/pr-$PR/"
+          TESTO="🌱 **Anteprima di questa modifica**: $URL
+
+          Si apre dal browser del computer o del telefono, tra 5-10 minuti (il tempo di pubblicarla sul sito). Si aggiorna da sola a ogni nuova modifica della PR e sparisce quando la PR viene chiusa o unita.
+
+          <!-- anteprima-piantalapp -->"
+          ID=$(gh api "repos/${{ github.repository }}/issues/$PR/comments?per_page=100" \
+            --jq '[.[] | select(.body | contains("<!-- anteprima-piantalapp -->")) | .id][0] // empty')
+          if [ -z "$ID" ]; then
+            gh api "repos/${{ github.repository }}/issues/$PR/comments" -f body="$TESTO" >/dev/null
+          fi
+
+  rimuovi:
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ramo-anteprime
+      cancel-in-progress: false
+    steps:
+      - name: Togli l'anteprima dal ramo «anteprime»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q ramo && cd ramo
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin anteprime || exit 0
+          VECCHIO=$(git rev-parse FETCH_HEAD)
+          git checkout -q FETCH_HEAD
+          [ -d "pr-$PR" ] || exit 0
+          rm -rf "pr-$PR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan nuovo && git add -A
+          git commit -q -m "Tolta l'anteprima della PR #$PR"
+          git push -q --force-with-lease=refs/heads/anteprime:$VECCHIO origin HEAD:refs/heads/anteprime

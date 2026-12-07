@@ -8,9 +8,10 @@ on:
   push:
     branches: [main]
     paths: ["app/**", ".github/workflows/web.yml"]
+  # Si ripubblica anche quando cambia un'anteprima (workflow «Anteprima
+  # modifiche»), che va su https://piantalapp.it/anteprime/pr-NUMERO/.
   workflow_run:
-    workflows: ["Valida dati piante"]
-    branches: [main]
+    workflows: ["Valida dati piante", "Anteprima modifiche"]
     types: [completed]
   workflow_dispatch:
 
@@ -25,6 +26,11 @@ concurrency:
 
 jobs:
   build:
+    # «Valida dati piante» conta solo quando gira su main.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.name == 'Anteprima modifiche' ||
+      github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -38,6 +44,15 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build web --release --base-href / --no-web-resources-cdn --dart-define=PLANTNET_API_KEY=${{ secrets.PLANTNET_API_KEY }}
+      # Le anteprime delle Pull Request aperte, dal ramo «anteprime».
+      - name: Aggiungi le anteprime
+        working-directory: .
+        run: |
+          if git fetch -q --depth 1 origin anteprime; then
+            mkdir -p app/build/web/anteprime
+            git archive FETCH_HEAD | tar -x -C app/build/web/anteprime
+            ls app/build/web/anteprime
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/build/web
