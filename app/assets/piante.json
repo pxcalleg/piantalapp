@@ -18611,6 +18611,30 @@
   },
   {
    "schema_version": 1,
+   "id": "fico-d-india",
+   "nome": "Fico d'India",
+   "nome_scientifico": "Opuntia ficus-indica",
+   "etichetta": "Da una talea di San Vitale Baganza",
+   "racconto": "Arriva da San Vitale Baganza: è nato da una talea, una sola pala, e negli anni si è allargato fino a riempire la fioriera. Ogni anno fa i suoi frutti, e a volte ne regala anche qualcuno in ritardo, in autunno.",
+   "scheda": "opuntia",
+   "foto": [
+    "fico-d-india-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "fico-d-india-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/fico-d-india-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/fico-d-india-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
    "id": "ficus-robusta",
    "nome": "Ficus robusta",
    "nome_scientifico": "Ficus elastica",
