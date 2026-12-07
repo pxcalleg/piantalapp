@@ -50,6 +50,37 @@ del controllo *App Android*, nella sezione *Artifacts* (`piantalapp-play-store`)
 Per ricostruirlo a mano: *Actions › App Android › Run workflow* sul ramo `main`.
 Il numero di versione cresce da solo a ogni build.
 
+## 2b. Caricamento automatico su Google Play (account di servizio)
+
+Con un **account di servizio** Google, GitHub carica da solo ogni nuova
+versione su Google Play, senza scaricare e trascinare file.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), nello stesso
+   account Google della Play Console: crea un progetto (es. `piantalapp-play`),
+   poi *API e servizi › Libreria*, cerca **Google Play Android Developer API** e
+   clicca **Abilita**.
+2. *IAM e amministrazione › Account di servizio › Crea account di servizio*:
+   nome `github-play`, nessun ruolo, **Fine**. Apri l'account, scheda **Chiavi ›
+   Aggiungi chiave › Crea nuova chiave › JSON**: si scarica un file `.json`.
+3. Nella Play Console: *Utenti e autorizzazioni › Invita nuovi utenti*, incolla
+   l'email dell'account di servizio (finisce con `iam.gserviceaccount.com`),
+   scheda *Autorizzazioni app* › aggiungi PiantalAPP con **Rilascia in
+   produzione, escludi dispositivi e usa Play App Signing** e **Rilascia app
+   nei canali di test**. Invia l'invito.
+4. In GitHub, *Settings › Secrets and variables › Actions › New repository
+   secret*: nome `PLAY_SERVICE_ACCOUNT_JSON`, valore il contenuto completo del
+   file `.json`. Poi cancella il file dal computer.
+
+Da quel momento:
+
+- ogni modifica su `main` va da sola nel **test interno** (la provi sul
+  telefono dal Play Store);
+- per mandarla in **produzione**: *Actions › App Android › Run workflow*,
+  canale **produzione**. Parte la revisione di Google e, all'approvazione,
+  l'aggiornamento esce da solo;
+- le note di rilascio si scrivono in `distribuzione/novita/whatsnew-it-IT`
+  (max 500 caratteri).
+
 ## 3. Creare l'app nella Play Console
 
 *Crea app*: nome **PiantalAPP**, lingua predefinita **Italiano – it-IT**,
