@@ -18345,6 +18345,39 @@
  "lorenzo": [
   {
    "schema_version": 1,
+   "id": "agave-variegata",
+   "nome": "Agave variegata",
+   "nome_scientifico": "Agave americana 'Marginata'",
+   "etichetta": "La coltivo da 5 anni",
+   "racconto": "Anche lei arriva da San Vitale Baganza. Ce l'ho da cinque anni e continuo a propagarla.",
+   "foto": [
+    "agave-variegata-1.jpg",
+    "agave-variegata-2.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "agave-variegata-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-variegata-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-variegata-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-variegata-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-variegata-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-variegata-2.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
    "id": "agave",
    "nome": "Agave",
    "nome_scientifico": "Agave",
