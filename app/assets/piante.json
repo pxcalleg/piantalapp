@@ -18341,5 +18341,100 @@
    ],
    "aggiornato": "2026-10-23"
   }
+ ],
+ "lorenzo": [
+  {
+   "schema_version": 1,
+   "id": "anthurium",
+   "nome": "Anthurium",
+   "nome_scientifico": "Anthurium andraeanum",
+   "etichetta": "La coltivo dal 2026",
+   "racconto": "Con questa pianta non sono sempre stato fortunato: in passato mi è morta più di una volta. Questo esemplare è con me dal 2026 e speriamo che abbia più fortuna. In cucina dona colore e compagnia.",
+   "scheda": "anthurium",
+   "foto": [
+    "anthurium-1.jpg",
+    "anthurium-2.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "anthurium-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/anthurium-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/anthurium-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "anthurium-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/anthurium-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/anthurium-2.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "pothos-terrario",
+   "nome": "Pothos in terrario",
+   "nome_scientifico": "Epipremnum aureum",
+   "etichetta": "In terrario",
+   "racconto": "È un pothos che vive dentro un terrario. Quest'estate ho rifatto il terrario e la pianta ha sofferto un po', ma è sopravvissuta.",
+   "in_risalto": "Una composizione elegante.",
+   "scheda": "pothos",
+   "foto": [
+    "pothos-terrario-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "pothos-terrario-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-terrario-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-terrario-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "vriesea",
+   "nome": "Vriesea",
+   "nome_scientifico": "Vriesea",
+   "etichetta": "La coltivo dal 2026",
+   "racconto": "Me l'ha regalata Francesca, che l'ha presa all'Ikea di Parma. In cucina dà un bel tocco di colore, di vita e di compagnia con la sua \"spiga\" rossa e gialla. In estate, per un breve periodo, dalla spiga sono spuntati anche alcuni fiori.",
+   "in_risalto": "Un regalo di Francesca.",
+   "foto": [
+    "vriesea-1.jpg",
+    "vriesea-2.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "vriesea-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/vriesea-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/vriesea-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "vriesea-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/vriesea-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/vriesea-2.jpg",
+     "fonte": ""
+    }
+   ]
+  }
  ]
 }

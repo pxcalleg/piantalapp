@@ -1,0 +1,12 @@
+schema_version: 1
+id: pothos-terrario
+nome: Pothos in terrario
+nome_scientifico: Epipremnum aureum
+etichetta: In terrario
+racconto: >-
+  È un pothos che vive dentro un terrario. Quest'estate ho rifatto il
+  terrario e la pianta ha sofferto un po', ma è sopravvissuta.
+in_risalto: Una composizione elegante.
+scheda: pothos
+foto: [pothos-terrario-1.jpg]
+aggiornato: "2026-12-07"

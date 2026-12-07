@@ -9,6 +9,7 @@ import 'foto.dart';
 import 'funghi.dart';
 import 'griglia.dart';
 import 'info.dart';
+import 'lorenzo.dart';
 import 'riconosci.dart';
 import 'scheda_pianta.dart';
 import 'sostieni.dart';
@@ -30,8 +31,27 @@ class _ElencoPianteState extends State<ElencoPiante> {
   /// Categoria scelta, o null per vederle tutte divise per categoria.
   String? _gruppo;
 
-  /// 0 = piante, 1 = funghi.
+  /// 0 = piante, 1 = le piante di Lorenzo, 2 = funghi.
   int _sezione = 0;
+
+  /// La sezione di Lorenzo è già stata aperta: il pulsante non pulsa più.
+  bool? _lorenzoVisto;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.archivio.lorenzoVisto().then((visto) {
+      if (mounted) setState(() => _lorenzoVisto = visto);
+    });
+  }
+
+  void _scegli(int i) {
+    setState(() => _sezione = i);
+    if (i == 1 && _lorenzoVisto != true) {
+      _lorenzoVisto = true;
+      widget.archivio.segnaLorenzoVisto();
+    }
+  }
 
   Future<void> _aggiorna() async {
     final cambiate = await widget.archivio.aggiorna();
@@ -87,14 +107,19 @@ class _ElencoPianteState extends State<ElencoPiante> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _sezione,
-        onDestinationSelected: (i) => setState(() => _sezione = i),
-        destinations: const [
-          NavigationDestination(
+        onDestinationSelected: _scegli,
+        destinations: [
+          const NavigationDestination(
             icon: Icon(Icons.local_florist_outlined),
             selectedIcon: Icon(Icons.local_florist),
             label: 'Piante',
           ),
-          NavigationDestination(
+          PulsanteLorenzo(
+            selezionato: _sezione == 1,
+            pulsa: _lorenzoVisto == false,
+            onTap: () => _scegli(1),
+          ),
+          const NavigationDestination(
             icon: Icon(Icons.forest_outlined),
             selectedIcon: Icon(Icons.forest),
             label: 'Funghi',
@@ -120,6 +145,15 @@ class _ElencoPianteState extends State<ElencoPiante> {
             return const Center(child: CircularProgressIndicator());
           }
           if (_sezione == 1) {
+            return RefreshIndicator(
+              onRefresh: _aggiorna,
+              child: ElencoLorenzo(
+                piante: widget.archivio.lorenzo,
+                botaniche: widget.archivio.piante,
+              ),
+            );
+          }
+          if (_sezione == 2) {
             return RefreshIndicator(
               onRefresh: _aggiorna,
               child: ElencoFunghi(funghi: widget.archivio.funghi),

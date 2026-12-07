@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../modello/fungo.dart';
 import '../modello/pianta.dart';
+import '../modello/pianta_lorenzo.dart';
 
 /// Versione dello schema dati che questa versione dell'app sa leggere.
 const versioneSchemaSupportata = 1;
@@ -30,10 +31,12 @@ class ArchivioPiante extends ChangeNotifier {
 
   List<Pianta> _piante = const [];
   List<Fungo> _funghi = const [];
+  List<PiantaLorenzo> _lorenzo = const [];
   bool _caricato = false;
 
   List<Pianta> get piante => _piante;
   List<Fungo> get funghi => _funghi;
+  List<PiantaLorenzo> get lorenzo => _lorenzo;
   bool get caricato => _caricato;
 
   Future<File> get _fileCache async =>
@@ -43,9 +46,11 @@ class ArchivioPiante extends ChangeNotifier {
   Future<void> carica() async {
     List<Pianta>? piante;
     List<Fungo>? funghi;
+    List<PiantaLorenzo>? lorenzo;
     final pacchetto = await rootBundle.loadString('assets/piante.json');
     final incluse = leggiPacchetto(pacchetto) ?? const [];
     final funghiInclusi = leggiFunghi(pacchetto) ?? const [];
+    final lorenzoIncluse = leggiLorenzo(pacchetto) ?? const [];
     if (!kIsWeb) {
       try {
         final cache = await _fileCache;
@@ -53,6 +58,7 @@ class ArchivioPiante extends ChangeNotifier {
           final salvato = await cache.readAsString();
           piante = leggiPacchetto(salvato);
           funghi = leggiFunghi(salvato);
+          lorenzo = leggiLorenzo(salvato);
         }
       } catch (e) {
         debugPrint('Copia salvata non leggibile: $e');
@@ -62,8 +68,32 @@ class ArchivioPiante extends ChangeNotifier {
     // recenti di quelle salvate: si tiene la versione più nuova di ciascuna.
     _piante = unisci(incluse, piante ?? const []);
     _funghi = unisci(funghiInclusi, funghi ?? const []);
+    _lorenzo = unisci(lorenzoIncluse, lorenzo ?? const []);
     _caricato = true;
     notifyListeners();
+  }
+
+  Future<File> get _fileLorenzoVisto async =>
+      File('${(await _cartella()).path}/lorenzo_visto');
+
+  /// Se la sezione "Le piante di Lorenzo" è già stata aperta almeno una
+  /// volta: da allora il suo pulsante smette di pulsare.
+  Future<bool> lorenzoVisto() async {
+    if (kIsWeb) return false;
+    try {
+      return await (await _fileLorenzoVisto).exists();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> segnaLorenzoVisto() async {
+    if (kIsWeb) return;
+    try {
+      await (await _fileLorenzoVisto).writeAsString('1');
+    } catch (e) {
+      debugPrint('Impossibile salvare la visita a Le piante di Lorenzo: $e');
+    }
   }
 
   /// Scarica le schede aggiornate. Restituisce true se ne è arrivata qualcuna
@@ -82,9 +112,17 @@ class ArchivioPiante extends ChangeNotifier {
       if (!kIsWeb) await (await _fileCache).writeAsString(testo);
       final unite = unisci(_piante, nuove);
       final funghi = unisci(_funghi, leggiFunghi(testo) ?? const <Fungo>[]);
-      final cambiate = _diverse(unite, _piante) || _diverse(funghi, _funghi);
+      final lorenzo = unisci(
+        _lorenzo,
+        leggiLorenzo(testo) ?? const <PiantaLorenzo>[],
+      );
+      final cambiate =
+          _diverse(unite, _piante) ||
+          _diverse(funghi, _funghi) ||
+          _diverse(lorenzo, _lorenzo);
       _piante = unite;
       _funghi = funghi;
+      _lorenzo = lorenzo;
       if (cambiate) notifyListeners();
       return cambiate;
     } catch (e) {
@@ -128,5 +166,15 @@ List<Fungo>? leggiFunghi(String testo) {
   if ((dati['schema_version'] as int) > versioneSchemaSupportata) return null;
   return ((dati['funghi'] as List?) ?? const [])
       .map((f) => Fungo.fromJson(f as Map<String, dynamic>))
+      .toList();
+}
+
+/// Le piante di Lorenzo dello stesso pacchetto. I pacchetti precedenti alla
+/// sezione non hanno la voce e danno un elenco vuoto.
+List<PiantaLorenzo>? leggiLorenzo(String testo) {
+  final dati = jsonDecode(testo) as Map<String, dynamic>;
+  if ((dati['schema_version'] as int) > versioneSchemaSupportata) return null;
+  return ((dati['lorenzo'] as List?) ?? const [])
+      .map((p) => PiantaLorenzo.fromJson(p as Map<String, dynamic>))
       .toList();
 }

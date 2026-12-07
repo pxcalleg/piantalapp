@@ -345,10 +345,7 @@ class _AltriModi extends StatelessWidget {
             Icon(icona, size: 22, color: tema.colorScheme.primary),
             const SizedBox(width: 12),
             Expanded(child: Text(testo)),
-            Icon(
-              Icons.chevron_right,
-              color: tema.colorScheme.onSurfaceVariant,
-            ),
+            Icon(Icons.chevron_right, color: tema.colorScheme.onSurfaceVariant),
           ],
         ),
       ),
