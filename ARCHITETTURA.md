@@ -65,6 +65,13 @@ nello stesso `piante.json`, sotto la voce `funghi`: le versioni precedenti
 dell'app la ignorano. Hanno solo scopo divulgativo, con nome comune e latino,
 habitat, stagione, aspetto, commestibilità e sosia pericolosi.
 
+Le schede della sezione "Le piante di Lorenzo" (`dati/lorenzo/`,
+`schema/lorenzo.schema.json`) sono personali: non parlano di cura ma della
+storia della pianta e delle emozioni di Lorenzo, con un racconto libero, una
+frase in risalto e il collegamento alla scheda botanica. Le foto, originali di
+Lorenzo Callegari (CC BY-SA 4.0), stanno in `app/assets/lorenzo/` e finiscono
+nello stesso `piante.json` sotto la voce `lorenzo`.
+
 I valori strutturati (enumerazioni, intervalli numerici) permettono all'app di
 filtrare ("piante per poca luce", "sicure per i gatti") e in futuro di generare
 promemoria di annaffiatura.

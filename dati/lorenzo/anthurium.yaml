@@ -1,0 +1,12 @@
+schema_version: 1
+id: anthurium
+nome: Anthurium
+nome_scientifico: Anthurium andraeanum
+etichetta: La coltivo dal 2026
+racconto: >-
+  Con questa pianta non sono sempre stato fortunato: in passato mi è morta
+  più di una volta. Questo esemplare è con me dal 2026 e speriamo che abbia
+  più fortuna. In cucina dona colore e compagnia.
+scheda: anthurium
+foto: [anthurium-1.jpg, anthurium-2.jpg]
+aggiornato: "2026-12-07"

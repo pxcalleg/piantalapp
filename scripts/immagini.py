@@ -7,6 +7,8 @@ import html
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -24,10 +26,19 @@ LARGHEZZA = 900
 LICENZE_LIBERE = re.compile(r"^(CC0|CC BY(-SA)? \d(\.\d)?|Public domain)$", re.I)
 
 
-def scarica(url):
+def scarica(url, tentativi=6):
+    """Scarica un indirizzo. Se Wikimedia risponde 429 (troppe richieste)
+    aspetta e riprova, come chiede la sua politica per i bot."""
     req = urllib.request.Request(url, headers={"User-Agent": AGENTE})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    for tentativo in range(tentativi):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or tentativo == tentativi - 1:
+                raise
+            attesa = e.headers.get("Retry-After", "")
+            time.sleep(int(attesa) if attesa.isdigit() else 2 ** (tentativo + 1))
 
 
 def info(nome):

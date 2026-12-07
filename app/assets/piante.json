@@ -18341,5 +18341,380 @@
    ],
    "aggiornato": "2026-10-23"
   }
+ ],
+ "lorenzo": [
+  {
+   "schema_version": 1,
+   "id": "agave",
+   "nome": "Agave",
+   "nome_scientifico": "Agave",
+   "etichetta": "Un regalo del Beppe",
+   "racconto": "È un regalo del Beppe e viene da San Vitale Baganza. Continuo a propagarla con i polloni, i \"figli\" che spuntano dal terreno intorno alla pianta madre.",
+   "foto": [
+    "agave-1.jpg",
+    "agave-2.jpg",
+    "agave-3.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "agave-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-2.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-3.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-3.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-3.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "albero-di-giada",
+   "nome": "Albero di giada",
+   "nome_scientifico": "Crassula ovata",
+   "etichetta": "Un regalo di zia Paola",
+   "racconto": "È un regalo di mia zia Paola. È una pianta semplice e si presta molto bene alla propagazione.",
+   "scheda": "crassula",
+   "foto": [
+    "albero-di-giada-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "albero-di-giada-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/albero-di-giada-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/albero-di-giada-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "aloe",
+   "nome": "Aloe",
+   "nome_scientifico": "Aloe",
+   "etichetta": "Un regalo di mio cognato Roberto",
+   "racconto": "È un regalo di mio cognato Roberto. È una succulenta che si presta bene alla propagazione tramite i polloni.",
+   "foto": [
+    "aloe-1.jpg",
+    "aloe-2.jpg",
+    "aloe-3.jpg",
+    "aloe-4.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "aloe-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/aloe-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/aloe-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "aloe-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/aloe-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/aloe-2.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "aloe-3.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/aloe-3.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/aloe-3.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "aloe-4.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/aloe-4.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/aloe-4.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "anthurium",
+   "nome": "Anthurium",
+   "nome_scientifico": "Anthurium andraeanum",
+   "etichetta": "La coltivo dal 2026",
+   "racconto": "Con questa pianta non sono sempre stato fortunato: in passato mi è morta più di una volta. Questo esemplare è con me dal 2026 e speriamo che abbia più fortuna. In cucina dona colore e compagnia.",
+   "scheda": "anthurium",
+   "foto": [
+    "anthurium-1.jpg",
+    "anthurium-2.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "anthurium-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/anthurium-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/anthurium-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "anthurium-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/anthurium-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/anthurium-2.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "calancola",
+   "nome": "Calancola",
+   "nome_scientifico": "Kalanchoe",
+   "etichetta": "La coltivo da diversi anni",
+   "racconto": "Le ho da diversi anni. In estate stanno benissimo all'aperto: le metto sotto i due grandi pini del giardino. Spesso, dove fanno radici aeree, stacco un pezzetto e lo propago.",
+   "scheda": "kalanchoe",
+   "foto": [
+    "calancola-1.jpg",
+    "calancola-2.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "calancola-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/calancola-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/calancola-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "calancola-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/calancola-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/calancola-2.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "echeveria",
+   "nome": "Echeveria",
+   "nome_scientifico": "Echeveria",
+   "etichetta": "La propago dal 2016",
+   "racconto": "Me ne ha regalata una mia nonna nel 2016. Da allora ho continuato a propagarla: sono dieci anni di talee e piantine, e ne ho regalate tante. Resiste bene anche al freddo.",
+   "in_risalto": "Un ricordo di mia nonna, molto importante per me.",
+   "scheda": "echeveria",
+   "foto": [
+    "echeveria-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "echeveria-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/echeveria-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/echeveria-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "falangio",
+   "nome": "Falangio",
+   "nome_scientifico": "Chlorophytum comosum",
+   "etichetta": "In terra e in acqua",
+   "racconto": "Li coltivo sia in terra sia in acqua: sono facilissimi. Fanno tante radici aeree, quindi si prestano benissimo alla propagazione.",
+   "scheda": "falangio",
+   "foto": [
+    "falangio-1.jpg",
+    "falangio-2.jpg",
+    "falangio-3.jpg",
+    "falangio-4.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "falangio-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/falangio-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/falangio-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "falangio-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/falangio-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/falangio-2.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "falangio-3.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/falangio-3.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/falangio-3.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "falangio-4.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/falangio-4.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/falangio-4.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "ficus-robusta",
+   "nome": "Ficus robusta",
+   "nome_scientifico": "Ficus elastica",
+   "etichetta": "Propagato per foglia",
+   "racconto": "Negli anni sono riuscito a propagarlo per foglia, creando nuove piante. In primavera lo metto all'aperto, esposto a nord: non ama la luce diretta, ma fuori cresce molto bene. A volte lo poto, e allora invece di salire in verticale si allarga come un cespuglio.",
+   "scheda": "ficus-elastica",
+   "foto": [
+    "ficus-robusta-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "ficus-robusta-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/ficus-robusta-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/ficus-robusta-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "limoni-e-mandarini",
+   "nome": "Limoni e mandarini",
+   "nome_scientifico": "Citrus",
+   "etichetta": "Estate in giardino, inverno in serra",
+   "racconto": "D'estate stanno in giardino, d'inverno li riparo in serra. Li tengo come piante ornamentali, e quando fioriscono profumano tutto intorno.",
+   "foto": [
+    "agrumi-serra-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "agrumi-serra-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agrumi-serra-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agrumi-serra-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "pothos-terrario",
+   "nome": "Pothos in terrario",
+   "nome_scientifico": "Epipremnum aureum",
+   "etichetta": "In terrario",
+   "racconto": "È un pothos che vive dentro un terrario. Quest'estate ho rifatto il terrario e la pianta ha sofferto un po', ma è sopravvissuta.",
+   "in_risalto": "Una composizione elegante.",
+   "scheda": "pothos",
+   "foto": [
+    "pothos-terrario-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "pothos-terrario-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-terrario-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-terrario-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "vriesea",
+   "nome": "Vriesea",
+   "nome_scientifico": "Vriesea",
+   "etichetta": "La coltivo dal 2026",
+   "racconto": "Me l'ha regalata Francesca, che l'ha presa all'Ikea di Parma. In cucina dà un bel tocco di colore, di vita e di compagnia con la sua \"spiga\" rossa e gialla. In estate, per un breve periodo, dalla spiga sono spuntati anche alcuni fiori.",
+   "in_risalto": "Un regalo di Francesca.",
+   "foto": [
+    "vriesea-1.jpg",
+    "vriesea-2.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "vriesea-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/vriesea-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/vriesea-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "vriesea-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/vriesea-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/vriesea-2.jpg",
+     "fonte": ""
+    }
+   ]
+  }
  ]
 }

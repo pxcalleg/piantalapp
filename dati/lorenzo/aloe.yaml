@@ -1,0 +1,10 @@
+schema_version: 1
+id: aloe
+nome: Aloe
+nome_scientifico: Aloe
+etichetta: Un regalo di mio cognato Roberto
+racconto: >-
+  È un regalo di mio cognato Roberto. È una succulenta che si presta bene
+  alla propagazione tramite i polloni.
+foto: [aloe-1.jpg, aloe-2.jpg, aloe-3.jpg, aloe-4.jpg]
+aggiornato: "2026-12-07"

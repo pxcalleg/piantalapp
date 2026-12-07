@@ -331,6 +331,7 @@ class Immagine {
     required this.pagina,
     required this.anteprima,
     this.didascalia,
+    this.fonte = 'Wikimedia Commons',
   });
 
   /// Nome del file in assets/immagini/ incluso nell'app.
@@ -345,8 +346,14 @@ class Immagine {
   final String anteprima;
   final String? didascalia;
 
+  /// Dove è pubblicata la foto: vuoto per le foto di Lorenzo, che sono
+  /// nel repository dell'app.
+  final String fonte;
+
   String get asset => 'assets/immagini/$file';
-  String get credito => 'Foto: $autore, $licenza, Wikimedia Commons';
+  String get credito => fonte.isEmpty
+      ? 'Foto: $autore, $licenza'
+      : 'Foto: $autore, $licenza, $fonte';
 
   factory Immagine.fromJson(Map<String, dynamic> j) => Immagine(
     file: j['file'] as String,
@@ -355,6 +362,7 @@ class Immagine {
     pagina: j['pagina'] as String,
     anteprima: j['anteprima'] as String,
     didascalia: j['didascalia'] as String?,
+    fonte: j['fonte'] as String? ?? 'Wikimedia Commons',
   );
 }
 

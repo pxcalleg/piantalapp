@@ -92,7 +92,8 @@ class Info extends StatelessWidget {
           const SizedBox(height: 4),
           const Text(
             'Foto delle piante: da Wikimedia Commons, con autore e licenza '
-            'indicati sotto ogni foto.',
+            'indicati sotto ogni foto. Le foto della sezione "Le piante di '
+            'Lorenzo" sono di Lorenzo Callegari, CC BY-SA 4.0.',
           ),
           const SizedBox(height: 8),
           Align(
@@ -132,8 +133,9 @@ class CreditiFoto extends StatelessWidget {
       utf8.decode((await bundle.load(percorso)).buffer.asUint8List()),
     ) as Map<String, dynamic>;
     final crediti = await leggi('assets/immagini/crediti.json');
-    final piante =
-        (await leggi('assets/piante.json'))['piante'] as List<dynamic>;
+    final pacchetto = await leggi('assets/piante.json');
+    final piante = pacchetto['piante'] as List<dynamic>;
+    final lorenzo = (pacchetto['lorenzo'] as List<dynamic>?) ?? const [];
     final nomi = {
       for (final p in piante.cast<Map<String, dynamic>>())
         p['id'] as String: p['nome_scientifico'] as String,
@@ -148,6 +150,19 @@ class CreditiFoto extends StatelessWidget {
             licenza: c['licenza'] as String,
             urlLicenza: c['url_licenza'] as String,
             pagina: c['pagina'] as String,
+          ),
+      for (final p in lorenzo.cast<Map<String, dynamic>>())
+        for (final c
+            in ((p['immagini'] as List<dynamic>?) ?? const [])
+                .cast<Map<String, dynamic>>())
+          _Credito(
+            pianta: '${p['nome']} (Le piante di Lorenzo)',
+            titolo: c['file'] as String,
+            autore: c['autore'] as String,
+            licenza: c['licenza'] as String,
+            urlLicenza: c['url_licenza'] as String,
+            pagina: c['pagina'] as String,
+            daCommons: false,
           ),
     ]..sort((a, b) => a.pianta.compareTo(b.pianta));
   }
@@ -173,7 +188,8 @@ class CreditiFoto extends StatelessWidget {
               const Text(
                 'Le foto vengono da Wikimedia Commons e sono usate secondo la '
                 'licenza scelta dai loro autori. Sono ridimensionate ma non '
-                'modificate.',
+                'modificate. Le foto della sezione "Le piante di Lorenzo" sono '
+                'originali di Lorenzo Callegari.',
               ),
               for (final c in crediti) ...[
                 const Divider(height: 32),
@@ -202,7 +218,11 @@ class CreditiFoto extends StatelessWidget {
                       ),
                     TextButton(
                       onPressed: () => _apri(c.pagina),
-                      child: const Text('Fonte su Wikimedia Commons'),
+                      child: Text(
+                        c.daCommons
+                            ? 'Fonte su Wikimedia Commons'
+                            : 'Foto originale',
+                      ),
                     ),
                   ],
                 ),
@@ -223,6 +243,7 @@ class _Credito {
     required this.licenza,
     required this.urlLicenza,
     required this.pagina,
+    this.daCommons = true,
   });
 
   final String pianta;
@@ -231,4 +252,5 @@ class _Credito {
   final String licenza;
   final String urlLicenza;
   final String pagina;
+  final bool daCommons;
 }
