@@ -156,9 +156,7 @@ class _PulsanteLorenzoState extends State<PulsanteLorenzo>
                           ],
                         ),
                         child: Icon(
-                          widget.selezionato
-                              ? Icons.eco
-                              : Icons.eco_outlined,
+                          widget.selezionato ? Icons.eco : Icons.eco_outlined,
                           color: colori.onPrimary,
                           size: 28,
                         ),
@@ -413,9 +411,7 @@ class _FotoLorenzo extends StatelessWidget {
     final colori = Theme.of(context).colorScheme;
     final segnaposto = ColoredBox(
       color: colori.primaryContainer,
-      child: Center(
-        child: Icon(Icons.eco, color: colori.onPrimaryContainer),
-      ),
+      child: Center(child: Icon(Icons.eco, color: colori.onPrimaryContainer)),
     );
     if (foto == null) return segnaposto;
     return Image.asset(
@@ -599,57 +595,95 @@ class _CaroselloFotoState extends State<CaroselloFoto> {
     final colori = tema.colorScheme;
     final foto = widget.foto;
     final quante = foto.length;
+    // Sul computer la foto non deve occupare tutto lo schermo.
+    final altezzaMassima = MediaQuery.sizeOf(context).height * 0.62;
     return Column(
       children: [
-        AspectRatio(
-          aspectRatio: 3 / 4,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Stack(
-              children: [
-                ScrollConfiguration(
-                  // Sul computer le foto si trascinano anche col mouse.
-                  behavior: ScrollConfiguration.of(context).copyWith(
-                    dragDevices: {
-                      PointerDeviceKind.touch,
-                      PointerDeviceKind.mouse,
-                      PointerDeviceKind.trackpad,
-                    },
-                  ),
-                  child: PageView.builder(
-                    controller: _pagine,
-                    itemCount: quante,
-                    onPageChanged: (i) => setState(() => _attuale = i),
-                    itemBuilder: (context, i) => _FotoLorenzo(
-                      foto: foto[i],
-                      descrizione: '${widget.nome}, foto ${i + 1} di $quante',
+        ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: altezzaMassima),
+          child: AspectRatio(
+            aspectRatio: 3 / 4,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Stack(
+                children: [
+                  ScrollConfiguration(
+                    // Sul computer le foto si trascinano anche col mouse.
+                    behavior: ScrollConfiguration.of(context).copyWith(
+                      dragDevices: {
+                        PointerDeviceKind.touch,
+                        PointerDeviceKind.mouse,
+                        PointerDeviceKind.trackpad,
+                      },
+                    ),
+                    child: PageView.builder(
+                      controller: _pagine,
+                      itemCount: quante,
+                      onPageChanged: (i) => setState(() => _attuale = i),
+                      itemBuilder: (context, i) => _FotoLorenzo(
+                        foto: foto[i],
+                        descrizione: '${widget.nome}, foto ${i + 1} di $quante',
+                      ),
                     ),
                   ),
-                ),
-                if (quante > 1)
-                  Positioned(
-                    right: 12,
-                    bottom: 12,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
+                  if (quante > 1) ...[
+                    // Sul computer non si scorre col dito: frecce ai lati e
+                    // contatore cliccabile per passare alla foto successiva.
+                    Positioned(
+                      left: 8,
+                      top: 0,
+                      bottom: 0,
+                      child: Center(
+                        child: _Freccia(
+                          icona: Icons.chevron_left,
+                          descrizione: 'Foto precedente',
+                          onPressed: () =>
+                              _vai((_attuale - 1 + quante) % quante),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      right: 8,
+                      top: 0,
+                      bottom: 0,
+                      child: Center(
+                        child: _Freccia(
+                          icona: Icons.chevron_right,
+                          descrizione: 'Foto successiva',
+                          onPressed: () => _vai((_attuale + 1) % quante),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      right: 12,
+                      bottom: 12,
+                      child: Material(
                         color: Colors.black54,
                         borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
-                        ),
-                        child: Text(
-                          '${_attuale + 1} / $quante',
-                          style: tema.textTheme.labelMedium?.copyWith(
-                            color: Colors.white,
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () => _vai((_attuale + 1) % quante),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            child: Text(
+                              '${_attuale + 1} / $quante',
+                              semanticsLabel:
+                                  'Foto ${_attuale + 1} di $quante, '
+                                  'tocca per la successiva',
+                              style: tema.textTheme.labelLarge?.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                  ],
+                ],
+              ),
             ),
           ),
         ),
@@ -698,4 +732,27 @@ class _CaroselloFotoState extends State<CaroselloFoto> {
       ],
     );
   }
+}
+
+class _Freccia extends StatelessWidget {
+  const _Freccia({
+    required this.icona,
+    required this.descrizione,
+    required this.onPressed,
+  });
+
+  final IconData icona;
+  final String descrizione;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton.filled(
+    tooltip: descrizione,
+    onPressed: onPressed,
+    style: IconButton.styleFrom(
+      backgroundColor: Colors.black45,
+      foregroundColor: Colors.white,
+    ),
+    icon: Icon(icona),
+  );
 }

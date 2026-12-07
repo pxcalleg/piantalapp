@@ -61,5 +61,13 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Foto 2 di 2'));
     await tester.pumpAndSettle();
     expect(find.text('2 / 2'), findsOneWidget);
+
+    // Sul computer: clic sul contatore o sulle frecce.
+    await tester.tap(find.text('2 / 2'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 2'), findsOneWidget);
+    await tester.tap(find.byTooltip('Foto successiva'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 2'), findsOneWidget);
   });
 }
