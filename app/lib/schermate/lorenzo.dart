@@ -275,8 +275,7 @@ class _Intestazione extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Le piante che coltivo davvero, la loro storia e cosa mi '
-                  'fanno provare.',
+                  'Le mie piante: storia e sentimenti.',
                   style: tema.textTheme.bodyMedium?.copyWith(
                     color: colori.onPrimary,
                   ),
