@@ -2,13 +2,19 @@ name: App Android
 
 on:
   pull_request:
-    paths: ["app/**", ".github/workflows/app.yml"]
+    paths: ["app/**", ".github/workflows/app.yml", "distribuzione/**"]
   push:
     branches: [main]
-    paths: ["app/**", ".github/workflows/app.yml"]
-  # Per ricostruire a mano il pacchetto per il Play Store:
-  # Actions › App Android › Run workflow.
+    paths: ["app/**", ".github/workflows/app.yml", "distribuzione/**"]
+  # A mano: Actions › App Android › Run workflow. Si sceglie dove mandare
+  # il pacchetto su Google Play (serve il secret PLAY_SERVICE_ACCOUNT_JSON).
   workflow_dispatch:
+    inputs:
+      canale:
+        description: "Dove caricarlo su Google Play"
+        type: choice
+        default: test-interno
+        options: [nessuno, test-interno, produzione]
 
 permissions:
   contents: write
@@ -61,6 +67,38 @@ jobs:
         with:
           name: piantalapp-play-store
           path: app/build/app/outputs/bundle/release/app-release.aab
+      # Caricamento automatico su Google Play con l'account di servizio
+      # (secret PLAY_SERVICE_ACCOUNT_JSON, vedi docs/PLAY-STORE.md):
+      # - ogni modifica su main va nel test interno;
+      # - "Run workflow" con canale "produzione" la manda in revisione a Google.
+      # Le note di rilascio sono in distribuzione/novita/whatsnew-it-IT.
+      - name: Scegli il canale di Google Play
+        id: canale
+        if: hashFiles('app/build/app/outputs/bundle/release/app-release.aab') != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          SCELTA: ${{ inputs.canale || 'test-interno' }}
+        run: |
+          if [ -z "$ACCOUNT" ]; then
+            echo "Account di servizio non ancora configurato: niente caricamento su Google Play."
+            echo "track=" >> "$GITHUB_OUTPUT"
+          elif [ "$SCELTA" = produzione ]; then
+            echo "track=production" >> "$GITHUB_OUTPUT"
+          elif [ "$SCELTA" = test-interno ]; then
+            echo "track=internal" >> "$GITHUB_OUTPUT"
+          else
+            echo "track=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Carica su Google Play
+        if: steps.canale.outputs.track != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: it.piantalapp
+          releaseFiles: app/build/app/outputs/bundle/release/app-release.aab
+          track: ${{ steps.canale.outputs.track }}
+          status: completed
+          whatsNewDirectory: distribuzione/novita
       # Su main l'ultimo APK viene pubblicato nella release "anteprima",
       # da cui si scarica e installa direttamente dal telefono.
       - name: Pubblica l'APK di anteprima
