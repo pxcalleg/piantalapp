@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:piantalapp/dati/archivio_piante.dart';
 import 'package:piantalapp/main.dart';
+import 'package:piantalapp/schermate/lorenzo.dart';
 
 void main() {
   test('legge le piante di Lorenzo dal pacchetto', () {
@@ -53,7 +54,7 @@ void main() {
     );
     await tester.tap(find.text('Vriesea'));
     await tester.pumpAndSettle();
-    expect(find.text('La coltivo dal 2026'), findsOneWidget);
+    expect(find.text('Regalo di Francesca'), findsOneWidget);
     expect(find.textContaining('Francesca'), findsWidgets);
     expect(find.text('1 / 2'), findsOneWidget);
     expect(find.text('Foto: Lorenzo Callegari, CC BY-SA 4.0'), findsOneWidget);
@@ -70,4 +71,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 / 2'), findsOneWidget);
   });
+
+  testWidgets(
+    'su uno schermo stretto il pulsante della scheda botanica va a capo',
+    (tester) async {
+      tester.view.physicalSize = const Size(300, 1800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final pacchetto = File('assets/piante.json').readAsStringSync();
+      final anthurium = leggiLorenzo(pacchetto)!
+          .firstWhere((p) => p.id == 'anthurium');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(300, 1800),
+              textScaler: TextScaler.linear(1.6),
+            ),
+            child: SchedaLorenzo(
+              pianta: anthurium,
+              botaniche: leggiPacchetto(pacchetto)!,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Come si cura: scheda botanica'),
+        200,
+        scrollable: find
+            .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            )
+            .first,
+      );
+      // Nessun testo tagliato: un overflow farebbe fallire il test.
+      expect(tester.takeException(), isNull);
+      expect(find.text('Come si cura: scheda botanica'), findsOneWidget);
+    },
+  );
 }

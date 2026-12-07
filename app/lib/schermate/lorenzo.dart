@@ -304,7 +304,6 @@ class _RigaLorenzo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final etichetta = pianta.etichetta;
     final foto = pianta.immagini.length;
     return Padding(
       padding: inGriglia
@@ -345,7 +344,6 @@ class _RigaLorenzo extends StatelessWidget {
                         runSpacing: 4,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          if (etichetta != null) _Etichetta(etichetta),
                           Text(
                             foto == 1 ? '1 foto' : '$foto foto',
                             style: tema.textTheme.bodySmall?.copyWith(
@@ -456,7 +454,12 @@ class SchedaLorenzo extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
-              padding: const EdgeInsets.only(bottom: 32),
+              // Sotto c'è anche lo spazio della barra di sistema del telefono:
+              // senza, il pulsante della scheda botanica finisce sotto la
+              // barra e sembra tagliato.
+              padding: EdgeInsets.only(
+                bottom: 32 + MediaQuery.paddingOf(context).bottom,
+              ),
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
