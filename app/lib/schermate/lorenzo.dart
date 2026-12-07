@@ -275,7 +275,7 @@ class _Intestazione extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Le mie piante: storia e sentimenti.',
+                  'Le mie piante: storia e sentimenti',
                   style: tema.textTheme.bodyMedium?.copyWith(
                     color: colori.onPrimary,
                   ),
