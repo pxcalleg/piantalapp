@@ -18386,7 +18386,9 @@
    "foto": [
     "agave-1.jpg",
     "agave-2.jpg",
-    "agave-3.jpg"
+    "agave-3.jpg",
+    "agave-4.jpg",
+    "agave-5.jpg"
    ],
    "aggiornato": "2026-12-07",
    "immagini": [
@@ -18415,6 +18417,24 @@
      "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
      "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-3.jpg",
      "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-3.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-4.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-4.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-4.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-5.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-5.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-5.jpg",
      "fonte": ""
     }
    ]
