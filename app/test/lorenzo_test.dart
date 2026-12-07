@@ -41,11 +41,16 @@ void main() {
 
     await tester.tap(find.text('Le piante di Lorenzo'));
     await tester.pumpAndSettle();
-    expect(find.text('Vriesea'), findsOneWidget);
+    expect(find.text('Agave'), findsOneWidget);
     // Una volta aperta la sezione, il pulsante non pulsa più.
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     expect(await tester.runAsync(archivio.lorenzoVisto), isTrue);
 
+    await tester.scrollUntilVisible(
+      find.text('Vriesea'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Vriesea'));
     await tester.pumpAndSettle();
     expect(find.text('La coltivo dal 2026'), findsOneWidget);

@@ -1,0 +1,11 @@
+schema_version: 1
+id: falangio
+nome: Falangio
+nome_scientifico: Chlorophytum comosum
+etichetta: In terra e in acqua
+racconto: >-
+  Li coltivo sia in terra sia in acqua: sono facilissimi. Fanno tante radici
+  aeree, quindi si prestano benissimo alla propagazione.
+scheda: falangio
+foto: [falangio-1.jpg, falangio-2.jpg, falangio-3.jpg, falangio-4.jpg]
+aggiornato: "2026-12-07"
