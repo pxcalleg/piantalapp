@@ -75,3 +75,11 @@ controllata e approvata. Chi vuole diventare revisore può aprire una issue.
 Inviando un contributo ai dati accetti che venga pubblicato con licenza
 CC BY-SA 4.0 (vedi `dati/LICENSE.md`); i contributi al codice ricadono sotto
 Apache 2.0.
+
+## Provare le modifiche prima di unirle
+
+Ogni Pull Request aperta da un ramo di questo repository ha la sua anteprima
+web: il workflow *Anteprima modifiche* la pubblica su
+`https://piantalapp.it/anteprime/pr-NUMERO/` e scrive il link in un commento
+della PR. Si aggiorna a ogni nuova modifica e sparisce quando la PR viene
+chiusa o unita.
