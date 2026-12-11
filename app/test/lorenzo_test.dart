@@ -52,6 +52,9 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    // L'ultima pianta può finire sotto la barra in basso: la porta più su.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Vriesea'));
     await tester.pumpAndSettle();
     expect(find.text('Regalo di Francesca'), findsOneWidget);

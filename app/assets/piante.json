@@ -18345,6 +18345,39 @@
  "lorenzo": [
   {
    "schema_version": 1,
+   "id": "agave-variegata",
+   "nome": "Agave variegata",
+   "nome_scientifico": "Agave americana 'Marginata'",
+   "etichetta": "La coltivo da 5 anni",
+   "racconto": "Anche lei arriva da San Vitale Baganza. Ce l'ho da cinque anni e continuo a propagarla.",
+   "foto": [
+    "agave-variegata-1.jpg",
+    "agave-variegata-2.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "agave-variegata-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-variegata-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-variegata-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-variegata-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-variegata-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-variegata-2.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
    "id": "agave",
    "nome": "Agave",
    "nome_scientifico": "Agave",
@@ -18353,7 +18386,9 @@
    "foto": [
     "agave-1.jpg",
     "agave-2.jpg",
-    "agave-3.jpg"
+    "agave-3.jpg",
+    "agave-4.jpg",
+    "agave-5.jpg"
    ],
    "aggiornato": "2026-12-07",
    "immagini": [
@@ -18382,6 +18417,24 @@
      "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
      "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-3.jpg",
      "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-3.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-4.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-4.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-4.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "agave-5.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agave-5.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agave-5.jpg",
      "fonte": ""
     }
    ]
@@ -18611,6 +18664,29 @@
   },
   {
    "schema_version": 1,
+   "id": "fico-d-india",
+   "nome": "Fico d'India",
+   "nome_scientifico": "Opuntia ficus-indica",
+   "etichetta": "Da una talea di San Vitale Baganza",
+   "racconto": "Arriva da San Vitale Baganza: è nato da una talea, una sola pala, e negli anni si è allargato fino a riempire la fioriera. Fruttifica due volte l'anno: a fine estate e poi, dopo una seconda fioritura, di nuovo in autunno.",
+   "foto": [
+    "fico-d-india-1.jpg"
+   ],
+   "aggiornato": "2026-12-07",
+   "immagini": [
+    {
+     "file": "fico-d-india-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/fico-d-india-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/fico-d-india-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
    "id": "ficus-robusta",
    "nome": "Ficus robusta",
    "nome_scientifico": "Ficus elastica",
@@ -18652,6 +18728,40 @@
      "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
      "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/agrumi-serra-1.jpg",
      "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/agrumi-serra-1.jpg",
+     "fonte": ""
+    }
+   ]
+  },
+  {
+   "schema_version": 1,
+   "id": "pothos-acqua",
+   "nome": "Pothos in acqua",
+   "nome_scientifico": "Epipremnum aureum",
+   "etichetta": "In acqua",
+   "racconto": "Pothos che vivono in acqua all'interno di vecchie bottiglie che una volta ospitavano birra e vino.",
+   "scheda": "pothos",
+   "foto": [
+    "pothos-acqua-1.jpg",
+    "pothos-acqua-2.jpg"
+   ],
+   "aggiornato": "2026-12-11",
+   "immagini": [
+    {
+     "file": "pothos-acqua-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-acqua-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-acqua-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "pothos-acqua-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-acqua-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-acqua-2.jpg",
      "fonte": ""
     }
    ]

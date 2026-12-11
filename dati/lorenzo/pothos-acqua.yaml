@@ -1,0 +1,11 @@
+schema_version: 1
+id: pothos-acqua
+nome: Pothos in acqua
+nome_scientifico: Epipremnum aureum
+etichetta: In acqua
+racconto: >-
+  Pothos che vivono in acqua all'interno di vecchie bottiglie che una volta
+  ospitavano birra e vino.
+scheda: pothos
+foto: [pothos-acqua-1.jpg, pothos-acqua-2.jpg]
+aggiornato: "2026-12-11"
