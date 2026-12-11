@@ -1,0 +1,2 @@
+Anteprime web delle Pull Request aperte, create dal workflow «Anteprima modifiche».
+Non modificare a mano: il ramo viene riscritto a ogni anteprima.
