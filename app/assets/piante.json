@@ -18742,9 +18742,10 @@
    "in_risalto": "Una composizione elegante.",
    "scheda": "pothos",
    "foto": [
-    "pothos-terrario-1.jpg"
+    "pothos-terrario-1.jpg",
+    "pothos-acqua-1.jpg"
    ],
-   "aggiornato": "2026-12-07",
+   "aggiornato": "2026-12-11",
    "immagini": [
     {
      "file": "pothos-terrario-1.jpg",
@@ -18753,6 +18754,15 @@
      "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
      "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-terrario-1.jpg",
      "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-terrario-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "pothos-acqua-1.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-acqua-1.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-acqua-1.jpg",
      "fonte": ""
     }
    ]
