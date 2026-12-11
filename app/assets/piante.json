@@ -18741,7 +18741,8 @@
    "racconto": "Pothos che vivono in acqua all'interno di vecchie bottiglie che una volta ospitavano birra e vino.",
    "scheda": "pothos",
    "foto": [
-    "pothos-acqua-1.jpg"
+    "pothos-acqua-1.jpg",
+    "pothos-acqua-2.jpg"
    ],
    "aggiornato": "2026-12-11",
    "immagini": [
@@ -18752,6 +18753,15 @@
      "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
      "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-acqua-1.jpg",
      "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-acqua-1.jpg",
+     "fonte": ""
+    },
+    {
+     "file": "pothos-acqua-2.jpg",
+     "autore": "Lorenzo Callegari",
+     "licenza": "CC BY-SA 4.0",
+     "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "pagina": "https://github.com/pxcalleg/piantalapp/blob/main/app/assets/lorenzo/pothos-acqua-2.jpg",
+     "anteprima": "https://raw.githubusercontent.com/pxcalleg/piantalapp/main/app/assets/lorenzo/pothos-acqua-2.jpg",
      "fonte": ""
     }
    ]
