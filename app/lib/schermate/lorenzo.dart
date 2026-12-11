@@ -88,7 +88,7 @@ class _PulsanteLorenzoState extends State<PulsanteLorenzo>
   Widget build(BuildContext context) {
     final tema = temaLorenzo(Theme.of(context));
     final colori = tema.colorScheme;
-    const diametro = 56.0;
+    const diametro = 40.0;
     return SizedBox.expand(
       child: Semantics(
         button: true,
@@ -99,13 +99,15 @@ class _PulsanteLorenzoState extends State<PulsanteLorenzo>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Sporge sopra la barra come nel mockup scelto (variante A).
-              Transform.translate(
-                offset: const Offset(0, -14),
-                child: SizedBox(
+          // Leggermente più in alto, così la scritta è alla stessa
+          // altezza di "Piante" e "Funghi".
+          child: Transform.translate(
+            offset: const Offset(0, -3),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Sta tutto dentro la barra, centrato come le altre voci.
+                SizedBox(
                   width: diametro,
                   height: diametro,
                   child: Stack(
@@ -145,29 +147,27 @@ class _PulsanteLorenzoState extends State<PulsanteLorenzo>
                             color: Theme.of(context)
                                 .colorScheme
                                 .surfaceContainer,
-                            width: 4,
+                            width: 3,
                           ),
                           boxShadow: const [
                             BoxShadow(
                               color: Color(0x40380D00),
-                              blurRadius: 10,
-                              offset: Offset(0, 4),
+                              blurRadius: 6,
+                              offset: Offset(0, 2),
                             ),
                           ],
                         ),
                         child: Icon(
                           widget.selezionato ? Icons.eco : Icons.eco_outlined,
                           color: colori.onPrimary,
-                          size: 28,
+                          size: 22,
                         ),
                       ),
                     ],
                   ),
                 ),
-              ),
-              Transform.translate(
-                offset: const Offset(0, -8),
-                child: FittedBox(
+                const SizedBox(height: 2),
+                FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
                     titoloLorenzo,
@@ -178,8 +178,8 @@ class _PulsanteLorenzoState extends State<PulsanteLorenzo>
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
