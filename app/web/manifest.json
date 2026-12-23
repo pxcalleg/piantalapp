@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#3B7D4F",
     "theme_color": "#3B7D4F",
-    "description": "Schede di cura per piante e fiori, open source.",
+    "description": "Schede di cura per piante e fiori, riconoscimento da foto e funghi. Gratuita e open source.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

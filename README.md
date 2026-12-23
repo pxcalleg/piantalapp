@@ -20,6 +20,7 @@ scripts/valida.py   validazione e generazione di dist/piante.json
 app/                app Flutter (vedi app/README.md)
 grafica/            logo e immagini per lo store
 ARCHITETTURA.md     scelte tecniche e piano di lavoro
+docs/SEO.md         pagine per i motori di ricerca (scripts/sito.py)
 ```
 
 ## Piante presenti
