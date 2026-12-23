@@ -196,8 +196,8 @@ Testi, icona, grafica e screenshot della scheda sono in
 - **Subito, senza App Store:** apri https://piantalapp.it con
   Safari, tocca *Condividi* e poi *Aggiungi alla schermata Home*. PiantalAPP
   compare tra le app con la sua icona e si apre a schermo intero.
-- **App vera e propria:** il progetto iOS è in `app/ios` e GitHub lo compila a
-  ogni modifica (controllo *App iOS*). Per installarla sugli iPhone serve:
+- **App vera e propria:** il progetto iOS è in `app/ios`. GitHub lo compila
+  solo se lo si chiede a mano (*Actions › App iOS › Run workflow*). Per installarla sugli iPhone serve:
   1. un account [Apple Developer](https://developer.apple.com/programs/)
      (99 € l'anno, a nome di una persona o di un'azienda);
   2. registrare l'identificativo `it.piantalapp` e creare
