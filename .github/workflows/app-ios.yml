@@ -1,11 +1,8 @@
 name: App iOS
 
+# Parte solo a mano (Actions › App iOS › Run workflow): per ora l'app non si
+# pubblica su iPhone e iPad, quindi non serve controllarla a ogni modifica.
 on:
-  pull_request:
-    paths: ["app/**", ".github/workflows/app-ios.yml"]
-  push:
-    branches: [main]
-    paths: ["app/**", ".github/workflows/app-ios.yml"]
   workflow_dispatch:
 
 jobs:
