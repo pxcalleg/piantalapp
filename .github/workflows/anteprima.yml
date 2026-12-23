@@ -65,8 +65,9 @@ jobs:
           flutter pub get
           flutter build web --release --base-href /anteprime/pr-$PR/ --no-web-resources-cdn \
             --dart-define=PLANTNET_API_KEY=${{ secrets.PLANTNET_API_KEY }}
-          # Le anteprime non devono finire sui motori di ricerca.
-          sed -i 's|<head>|<head>\n  <meta name="robots" content="noindex">|' build/web/index.html
+          # Le pagine per i motori di ricerca, con «noindex»: le anteprime non
+          # devono finire su Google.
+          python3 ../scripts/sito.py build/web --base /anteprime/pr-$PR/ --anteprima
       - uses: actions/upload-artifact@v4
         with:
           name: anteprima-web

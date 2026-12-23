@@ -44,6 +44,9 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build web --release --base-href / --no-web-resources-cdn --dart-define=PLANTNET_API_KEY=${{ secrets.PLANTNET_API_KEY }}
+      # Pagine leggibili dai motori di ricerca: una per pianta e per fungo,
+      # sitemap.xml e robots.txt (vedi scripts/sito.py).
+      - run: python3 ../scripts/sito.py build/web
       # Le anteprime delle Pull Request aperte, dal ramo «anteprime».
       - name: Aggiungi le anteprime
         working-directory: .
